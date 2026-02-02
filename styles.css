@@ -1,0 +1,667 @@
+/* 全局样式 - 简洁白色主题 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #000000;
+    --primary-light: #1a1a1a;
+    --primary-hover: #333333;
+    --accent: #000000;
+    --accent-hover: #1a1a1a;
+    --success: #10B981;
+    --background: #FFFFFF;
+    --surface: #F8F9FA;
+    --surface-hover: #F1F3F5;
+    --text-primary: #000000;
+    --text-secondary: #6B7280;
+    --border: #E5E7EB;
+    --border-light: #F0F0F0;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.12);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    background: #FFFFFF;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    position: relative;
+}
+
+/* 移除背景装饰 - 简洁设计 */
+.orb {
+    display: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 主卡片 */
+.card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-light);
+    position: relative;
+    animation: slideUp 0.6s ease-out;
+    max-width: 100%;
+    width: 100%;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 头部 */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.logo-circle {
+    width: 64px;
+    height: 64px;
+    background: var(--primary);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.logo-circle svg {
+    width: 32px;
+    height: 32px;
+    color: white;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* 区域 */
+.section {
+    margin-bottom: 24px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.section.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 按钮 */
+.primary-btn {
+    width: 100%;
+    padding: 14px 24px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.primary-btn:hover {
+    background: var(--primary-hover);
+    box-shadow: var(--shadow-md);
+}
+
+.primary-btn:active {
+    transform: scale(0.98);
+}
+
+.primary-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* 状态徽章 */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    animation: scaleIn 0.4s ease-out;
+    border: 1px solid;
+    box-shadow: var(--shadow-sm);
+}
+
+.status-badge.success {
+    background: #D1FAE5;
+    color: #065F46;
+    border-color: #10B981;
+}
+
+.status-badge.warning {
+    background: #FEF3C7;
+    color: #92400E;
+    border-color: #FCD34D;
+}
+
+.status-badge svg {
+    flex-shrink: 0;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* NFT 卡片 */
+.nft-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+}
+
+.nft-card:hover {
+    background: var(--surface-hover);
+}
+
+.nft-image {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    overflow: hidden;
+    position: relative;
+}
+
+.nft-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nft-image-placeholder {
+    font-size: 80px;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.nft-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nft-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.nft-id {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+}
+
+/* Passport 卡片 - 白色统一主题 */
+.passport-card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 32px;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.6s ease-out;
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+.passport-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border-light);
+    position: relative;
+}
+
+/* 护照徽章 */
+.passport-header::before {
+    content: '🥷';
+    font-size: 56px;
+    margin-bottom: 16px;
+}
+
+.passport-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0;
+}
+
+/* 邮戳容器 */
+.stamp-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 2;
+}
+
+.stamp {
+    width: 72px;
+    height: 72px;
+    animation: stampIn 0.8s ease-out;
+    border: 3px solid #10B981;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(16, 185, 129, 0.1);
+    transform: rotate(-12deg);
+}
+
+.stamp-inner {
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(16, 185, 129, 0.5);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+}
+
+.stamp-svg {
+    width: 24px;
+    height: 24px;
+    color: #10B981;
+    margin-bottom: 4px;
+}
+
+.stamp-text {
+    font-size: 8px;
+    font-weight: 700;
+    color: #10B981;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    line-height: 1.2;
+}
+
+@keyframes stampIn {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-12deg);
+    }
+    50% {
+        transform: scale(1.2) rotate(-8deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(-12deg);
+    }
+}
+
+.passport-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.verification-badge {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    position: relative;
+}
+
+.verification-badge svg {
+    color: #10B981;
+    flex-shrink: 0;
+}
+
+.verified-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: #000000;
+    letter-spacing: 0.3px;
+}
+
+.info-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+}
+
+.info-item:hover {
+    background: var(--surface-hover);
+}
+
+.info-label {
+    font-size: 11px;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.info-value {
+    font-size: 13px;
+    color: #000000;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.info-value.hash {
+    font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+    word-break: break-all;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #000000;
+}
+
+/* 加载覆盖层 */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(8px);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 10;
+}
+
+.loading-overlay.hidden {
+    display: none;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#loadingText {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Toast 通知 */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 1000;
+    animation: toastIn 0.3s ease-out;
+    max-width: calc(100% - 32px);
+}
+
+.toast.hidden {
+    display: none;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* 响应式设计 - 移动端优化 */
+@media (max-width: 640px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .logo-circle {
+        width: 56px;
+        height: 56px;
+    }
+
+    .logo-circle svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .primary-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .nft-card {
+        padding: 16px;
+    }
+
+    .nft-image {
+        font-size: 60px;
+        border-radius: 10px;
+    }
+
+    .nft-name {
+        font-size: 16px;
+    }
+
+    .nft-id {
+        font-size: 12px;
+    }
+
+    .passport-card {
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+
+    .passport-header::before {
+        font-size: 48px;
+        margin-bottom: 12px;
+    }
+
+    .passport-header {
+        margin-bottom: 24px;
+        padding-bottom: 20px;
+    }
+
+    .passport-header h2 {
+        font-size: 20px;
+        letter-spacing: 1.5px;
+    }
+
+    .stamp-container {
+        top: 16px;
+        right: 16px;
+    }
+
+    .stamp {
+        width: 60px;
+        height: 60px;
+    }
+
+    .stamp-svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .stamp-text {
+        font-size: 7px;
+    }
+
+    .verification-badge {
+        padding: 14px 16px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .verification-badge svg {
+        width: 48px;
+        height: 48px;
+    }
+
+    .verified-text {
+        font-size: 14px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .info-item {
+        padding: 12px 14px;
+    }
+
+    .info-label {
+        font-size: 10px;
+    }
+
+    .info-value {
+        font-size: 12px;
+    }
+
+    .info-value.hash {
+        font-size: 10px;
+    }
+
+    .status-badge {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}
+
+/* 平板优化 */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .container {
+        max-width: 600px;
+    }
+
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

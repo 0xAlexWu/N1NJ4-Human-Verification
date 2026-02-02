@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络诊断工具 - N1NJ4 Human Verification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #374151;
+        }
+
+        .subtitle {
+            color: #6B7280;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #000;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background: #1a1a1a;
+        }
+
+        .info-box {
+            background: #F3F4F6;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .info-box strong {
+            color: #111827;
+            display: block;
+            margin-bottom: 5px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+        }
+
+        .status.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        .status.warning {
+            background: rgba(251, 191, 36, 0.1);
+            color: #F59E0B;
+        }
+
+        pre {
+            background: #1F2937;
+            color: #10B981;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+
+        .button-group {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🔍 网络诊断工具</h1>
+            <p class="subtitle">检查 MetaMask 和 Injective 网络配置</p>
+
+            <div class="button-group">
+                <button onclick="checkMetaMask()">检查 MetaMask</button>
+                <button onclick="checkNetwork()">检查当前网络</button>
+                <button onclick="switchToInjective()">切换到 Injective</button>
+                <button onclick="testContract()">测试合约连接</button>
+                <button onclick="clearResults()">清除结果</button>
+            </div>
+
+            <div id="results"></div>
+        </div>
+
+        <div class="card">
+            <h2>📋 正确的 Injective 配置</h2>
+            <div class="info-box">
+                <strong>网络名称:</strong> Injective Mainnet
+            </div>
+            <div class="info-box">
+                <strong>RPC URL:</strong> https://sentry.evm-rpc.injective.network
+            </div>
+            <div class="info-box">
+                <strong>Chain ID (十进制):</strong> 1776
+            </div>
+            <div class="info-box">
+                <strong>Chain ID (十六进制):</strong> 0x6F0
+            </div>
+            <div class="info-box">
+                <strong>货币符号:</strong> INJ
+            </div>
+            <div class="info-box">
+                <strong>区块浏览器:</strong> https://blockscout.injective.network
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 合约信息</h2>
+            <div class="info-box">
+                <strong>合约地址:</strong> 0x816070929010a3d202d8a6b89f92bee33b7e8769
+            </div>
+            <div class="info-box">
+                <strong>合约名称:</strong> N1NJ4:Origin
+            </div>
+            <div class="info-box">
+                <strong>浏览器链接:</strong> 
+                <a href="https://blockscout.injective.network/address/0x816070929010a3d202d8a6b89f92bee33b7e8769" target="_blank">
+                    查看合约
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script>
+        const NFT_CONTRACT_ADDRESS = "0x816070929010a3d202d8a6b89f92bee33b7e8769";
+        const INJECTIVE_NETWORK = {
+            chainId: "0x6F0", // 1776 的十六进制
+            chainName: "Injective Mainnet",
+            nativeCurrency: {
+                name: "Injective",
+                symbol: "INJ",
+                decimals: 18
+            },
+            rpcUrls: ["https://sentry.evm-rpc.injective.network"],
+            blockExplorerUrls: ["https://blockscout.injective.network"]
+        };
+
+        const ERC721_ABI = [
+            "function balanceOf(address owner) view returns (uint256)",
+            "function name() view returns (string)",
+            "function symbol() view returns (string)"
+        ];
+
+        function addResult(title, content, type = 'success') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.innerHTML = `
+                <div class="status ${type}">${type === 'success' ? '✅' : type === 'error' ? '❌' : '⚠️'} ${title}</div>
+                <div class="info-box">${content}</div>
+            `;
+            results.appendChild(div);
+        }
+
+        function addCode(code) {
+            const results = document.getElementById('results');
+            const pre = document.createElement('pre');
+            pre.textContent = JSON.stringify(code, null, 2);
+            results.appendChild(pre);
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+
+        async function checkMetaMask() {
+            clearResults();
+            
+            if (typeof window.ethereum === 'undefined') {
+                addResult('MetaMask 未安装', '请安装 MetaMask 浏览器扩展', 'error');
+                return false;
+            }
+
+            addResult('MetaMask 已安装', '检测到 MetaMask', 'success');
+
+            try {
+                const accounts = await ethereum.request({ method: 'eth_accounts' });
+                if (accounts.length > 0) {
+                    addResult('钱包已连接', `地址: ${accounts[0]}`, 'success');
+                } else {
+                    addResult('钱包未连接', '请先连接钱包', 'warning');
+                    const newAccounts = await ethereum.request({ method: 'eth_requestAccounts' });
+                    addResult('钱包已连接', `地址: ${newAccounts[0]}`, 'success');
+                }
+            } catch (error) {
+                addResult('连接失败', error.message, 'error');
+            }
+
+            return true;
+        }
+
+        async function checkNetwork() {
+            try {
+                const provider = new ethers.providers.Web3Provider(window.ethereum);
+                const network = await provider.getNetwork();
+
+                addResult('网络信息', '', 'success');
+                addCode({
+                    name: network.name,
+                    chainId: network.chainId,
+                    chainIdHex: '0x' + network.chainId.toString(16).toUpperCase()
+                });
+
+                if (network.chainId === 1776) {
+                    addResult('网络正确', '已连接到 Injective Mainnet (Chain ID: 1776)', 'success');
+                } else {
+                    addResult('网络错误', `当前网络 Chain ID: ${network.chainId}，需要 1776`, 'error');
+                }
+            } catch (error) {
+                addResult('检查失败', error.message, 'error');
+            }
+        }
+
+        async function switchToInjective() {
+            try {
+                await window.ethereum.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: INJECTIVE_NETWORK.chainId }],
+                });
+                addResult('切换成功', '已切换到 Injective 网络', 'success');
+                setTimeout(() => checkNetwork(), 1000);
+            } catch (switchError) {
+                if (switchError.code === 4902) {
+                    try {
+                        await window.ethereum.request({
+                            method: 'wallet_addEthereumChain',
+                            params: [INJECTIVE_NETWORK]
+                        });
+                        addResult('网络已添加', 'Injective 网络已添加到 MetaMask', 'success');
+                        setTimeout(() => checkNetwork(), 1000);
+                    } catch (addError) {
+                        addResult('添加失败', addError.message, 'error');
+                    }
+                } else {
+                    addResult('切换失败', switchError.message, 'error');
+                }
+            }
+        }
+
+        async function testContract() {
+            try {
+                const provider = new ethers.providers.Web3Provider(window.ethereum);
+                const network = await provider.getNetwork();
+
+                if (network.chainId !== 1776) {
+                    addResult('网络错误', '请先切换到 Injective Mainnet (Chain ID: 1776)', 'error');
+                    return;
+                }
+
+                const accounts = await ethereum.request({ method: 'eth_accounts' });
+                if (accounts.length === 0) {
+                    addResult('钱包未连接', '请先连接钱包', 'error');
+                    return;
+                }
+
+                addResult('测试合约连接', '正在调用合约...', 'warning');
+
+                const contract = new ethers.Contract(
+                    NFT_CONTRACT_ADDRESS,
+                    ERC721_ABI,
+                    provider
+                );
+
+                try {
+                    const name = await contract.name();
+                    const symbol = await contract.symbol();
+                    const balance = await contract.balanceOf(accounts[0]);
+
+                    addResult('合约连接成功', '', 'success');
+                    addCode({
+                        contractAddress: NFT_CONTRACT_ADDRESS,
+                        name: name,
+                        symbol: symbol,
+                        yourBalance: balance.toString()
+                    });
+
+                    if (balance.gt(0)) {
+                        addResult('NFT 持有确认', `您持有 ${balance.toString()} 个 NFT`, 'success');
+                    } else {
+                        addResult('未持有 NFT', '您的地址没有持有此 NFT', 'warning');
+                    }
+                } catch (contractError) {
+                    addResult('合约调用失败', contractError.message, 'error');
+                    addResult('提示', '合约可能不存在或 ABI 不匹配，但您仍可使用演示模式', 'warning');
+                }
+            } catch (error) {
+                addResult('测试失败', error.message, 'error');
+            }
+        }
+
+        // 页面加载时自动检查
+        window.addEventListener('load', () => {
+            console.log('网络诊断工具已加载');
+        });
+    </script>
+</body>
+</html>

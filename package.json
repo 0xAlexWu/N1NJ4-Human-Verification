@@ -1,0 +1,28 @@
+{
+  "name": "humanid-verification",
+  "version": "1.0.0",
+  "description": "N1NJ4 Human Verification with NFT and Passkey",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "tsc app.ts --outFile app.js --target es2017 --lib es2017,dom"
+  },
+  "keywords": [
+    "nft",
+    "passkey",
+    "webauthn",
+    "verification",
+    "injective"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "typescript": "^5.3.3"
+  }
+}
